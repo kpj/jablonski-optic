@@ -1,0 +1,39 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+}
+
+const { variant = 'light' } = Astro.props;
+const isDark = variant === 'dark';
+---
+
+<span class="inline-flex items-center gap-2.5 leading-none select-none">
+  <span class="flex flex-col">
+    <span
+      class:list={[
+        'font-display text-[1.7rem] font-semibold tracking-[-0.025em] sm:text-[1.85rem]',
+        isDark ? 'text-white' : 'text-navy-deep',
+      ]}
+    >
+      Jablonski
+    </span>
+    <span
+      class:list={[
+        'mt-0.5 font-sans text-[0.72rem] font-semibold tracking-[0.14em] uppercase',
+        isDark ? 'text-[#f2d06b]' : 'text-coastal',
+      ]}
+    >
+      alles klar !
+    </span>
+  </span>
+  <span
+    aria-hidden="true"
+    class:list={[
+      'flex h-11 items-center border-l pl-2 font-sans text-[0.65rem] font-bold tracking-[0.2em] uppercase [writing-mode:vertical-rl] rotate-180',
+      isDark ? 'border-white/25 text-sky-soft' : 'border-navy/20 text-navy',
+    ]}
+  >
+    optic
+  </span>
+  <span class="sr-only">optic</span>
+</span>

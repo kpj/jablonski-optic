@@ -1,0 +1,83 @@
+---
+import { site } from '../data/site';
+---
+
+<div
+  id="map-container"
+  data-embed-url={site.maps.googleMapsEmbedUrl}
+  class="surface-card relative overflow-hidden"
+>
+  <div id="map-consent-card" class="flex min-h-[24rem] flex-col items-center justify-center bg-mist px-6 py-12 text-center sm:px-10">
+    <div class="flex h-14 w-14 items-center justify-center rounded-full bg-surface text-navy shadow-sm ring-1 ring-line">
+      <svg class="h-6.5 w-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+    </div>
+
+    <h3 class="mt-5 font-display text-2xl font-medium text-navy-deep">
+      {site.street}, {site.postalCode} {site.city}
+    </h3>
+    <p class="mt-2 max-w-md text-[0.95rem] leading-relaxed text-muted">
+      Zum Schutz Ihrer Privatsphäre wird die interaktive Karte erst nach Ihrem Klick geladen. Dabei
+      werden Daten (z.&nbsp;B. Ihre IP-Adresse) an Google übertragen.
+    </p>
+
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <button
+        type="button"
+        id="load-google-maps-btn"
+        class="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-[0.95rem] font-semibold text-white transition hover:bg-navy-deep cursor-pointer"
+      >
+        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z" />
+          <path d="M9 3v15M15 6v15" />
+        </svg>
+        Google Maps laden
+      </button>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-navy/10 pt-5 text-sm font-medium text-coastal">
+      <a
+        href={site.maps.googleMapsLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline decoration-coastal/40 underline-offset-4 transition hover:text-navy-deep hover:decoration-navy-deep"
+      >
+        In Google Maps öffnen ↗
+      </a>
+      <a
+        href={site.maps.appleMapsLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline decoration-coastal/40 underline-offset-4 transition hover:text-navy-deep hover:decoration-navy-deep"
+      >
+        In Apple Karten öffnen ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('load-google-maps-btn');
+  const container = document.getElementById('map-container');
+
+  if (btn && container) {
+    btn.addEventListener('click', () => {
+      const embedUrl = container.getAttribute('data-embed-url');
+      if (!embedUrl) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = embedUrl;
+      iframe.title = 'Standort von Jablonski Optic in Bremen-Vegesack';
+      iframe.width = '100%';
+      iframe.height = '420';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allowFullscreen = true;
+      iframe.className = 'block h-[26rem] w-full border-0';
+
+      container.replaceChildren(iframe);
+    });
+  }
+</script>

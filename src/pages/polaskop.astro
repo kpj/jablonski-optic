@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactActions from '../components/ContactActions.astro';
+import polaskopDisplay from '../assets/polaskop-display.jpg';
+import polaskop3d from '../assets/polaskop-3d.jpg';
+---
+
+<BaseLayout
+  title="PolaSkop 3D – Moderne Augenglasbestimmung"
+  description="Entspannte, hochpräzise Sehstärkenbestimmung mit PolaSkop-3D bei Jablonski Optic in Bremen-Vegesack: Beide Augen bleiben während der gesamten Messung geöffnet."
+>
+  <section class="border-b border-line/70 bg-canvas py-14 sm:py-20">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-7">
+        <p class="eyebrow">Moderne 3D-Messtechnik</p>
+        <h1 class="mt-3 font-display text-[2.1rem] leading-[1.12] font-medium text-navy-deep sm:text-[3.2rem]">
+          Augenglas&shy;bestimmung mit PolaSkop-3D.
+        </h1>
+        <p class="mt-5 text-[1.12rem] leading-[1.7] text-muted">
+          PolaSkop-3D ist ein normgerechtes Sehzeichensystem, das die Sehstärkenbestimmung in einer
+          natürlichen 3D-Umgebung durchführt. Das Ergebnis: eine entspanntere Messung und ein
+          deutlich komfortableres Zusammenspiel beider Augen.
+        </p>
+      </div>
+
+      <div class="min-w-0 lg:col-span-5">
+        <figure class="surface-card overflow-hidden p-5 sm:p-6">
+          <div class="flex items-center justify-center rounded-xl bg-white p-4">
+            <Image
+              src={polaskopDisplay}
+              alt="PolaSkop-3D Bildschirm mit natürlichem Landschaftshintergrund und polarisierten Sehzeichen"
+              class="h-auto w-full max-w-[346px] object-contain"
+              loading="eager"
+            />
+          </div>
+          <figcaption class="mt-4 text-center text-sm text-muted">
+            Das PolaSkop-3D System verbindet normgerechte Sehzeichen mit ruhigen Naturmotiven.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  {/* Vergleich: Klassisch vs. PolaSkop-3D */}
+  <section class="bg-surface py-16 sm:py-24">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Der Unterschied</p>
+        <h2 class="mt-3 font-display text-[2.1rem] leading-[1.15] font-medium text-navy-deep sm:text-[2.5rem]">
+          Warum wir beide Augen gleichzeitig messen.
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-8 md:grid-cols-2">
+        <article class="rounded-2xl border border-line bg-canvas p-8 sm:p-9">
+          <p class="text-xs font-bold tracking-[0.12em] text-muted uppercase">
+            Klassisches Verfahren
+          </p>
+          <h3 class="mt-2 font-display text-2xl font-medium text-navy-deep">
+            Ein Auge abgedeckt
+          </h3>
+          <p class="mt-4 text-[1.02rem] leading-relaxed text-muted">
+            Die Vorgehensweise zur Überprüfung der Augen war seit über 100 Jahren weitgehend
+            unverändert: Ein Auge wird abgedeckt, das andere wird gemessen. Anschließend wird
+            gewechselt – und erst ganz zum Schluss dürfen beide Augen wieder gemeinsam am Sehen
+            teilnehmen.
+          </p>
+          <p class="mt-4 text-[1.02rem] leading-relaxed text-muted">
+            In Zeiten, in denen Autos selbstständig einparken können, wirkt diese Testanordnung fast
+            schon antiquiert. Denn im Alltag schauen wir mit beiden Augen gleichzeitig.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-coastal/30 bg-mist p-8 sm:p-9">
+          <p class="text-xs font-bold tracking-[0.12em] text-coastal uppercase">
+            PolaSkop-3D Verfahren
+          </p>
+          <h3 class="mt-2 font-display text-2xl font-medium text-navy-deep">
+            Natürliches beidäugiges Sehen
+          </h3>
+          <p class="mt-4 text-[1.02rem] leading-relaxed text-ink">
+            Mit hochauflösender 3D-Technik muss während der gesamten Überprüfung kein Auge mehr
+            abgedunkelt werden. Mittels Polarisation erhält jedes Auge gleichzeitig, aber getrennt
+            einen Seheindruck, der dem natürlichen Sehen entspricht.
+          </p>
+          <ul class="mt-5 space-y-2.5 text-[0.98rem] text-navy-deep">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 text-coastal" aria-hidden="true">✓</span>
+              <span>Kontrastreiche, farbige Testbilder aus der Natur statt fader Buchstabenkolonnen</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 text-coastal" aria-hidden="true">✓</span>
+              <span>Spürbar entspanntere Augen während der gesamten Refraktion</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 text-coastal" aria-hidden="true">✓</span>
+              <span>Präzisere und komfortablere Brillenglaswerte durch echtes Zusammenspiel</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {/* Erfahrung aus der Praxis */}
+  <section class="border-t border-line/70 bg-canvas py-16 sm:py-24">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-12">
+      <div class="order-2 lg:order-1 lg:col-span-5">
+        <figure class="surface-card mx-auto max-w-sm overflow-hidden p-5">
+          <div class="flex items-center justify-center rounded-xl bg-white p-4">
+            <Image
+              src={polaskop3d}
+              alt="Räumliche 3D-Darstellung des PolaSkop-3D Sehtests mit Tiefenwirkung"
+              class="h-auto w-full max-w-[261px] object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="mt-4 text-center text-sm text-muted">
+            Räumliche Sehtests sorgen für ein ruhiges, realitätsnahes Seherlebnis.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="order-1 lg:order-2 lg:col-span-7">
+        <p class="eyebrow">Unsere Erfahrung</p>
+        <h2 class="mt-3 font-display text-[2.1rem] leading-[1.15] font-medium text-navy-deep sm:text-[2.5rem]">
+          Schon der erste Blick entspannt.
+        </h2>
+        <p class="mt-5 text-[1.06rem] leading-[1.75] text-muted">
+          Die bisherigen, faden schwarzen Buchstabenkolonnen sind beim PolaSkop-3D um farbige,
+          kontrastreiche Testbilder aus der Natur ergänzt. Allein bei deren Anblick entspannt fast
+          jeder Kunde merklich.
+        </p>
+        <p class="mt-4 text-[1.06rem] leading-[1.75] text-muted">
+          Unser Fazit: Die Tests mit dem 3D-PolaSkop machen nicht nur Spaß – durch das durchgehende
+          Zusammenspiel beider Augen bestimmen wir deutlich komfortablere und präzisere
+          Brillenglaswerte für Ihren Alltag.
+        </p>
+
+        <div class="mt-9">
+          <ContactActions />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
