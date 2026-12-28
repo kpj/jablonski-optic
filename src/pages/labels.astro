@@ -2,28 +2,29 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactActions from '../components/ContactActions.astro';
-import { eyewearLabels } from '../data/labels';
+import { additionalBrands, eyewearLabels, taglineLabels } from '../data/labels';
 import { site } from '../data/site';
 ---
 
 <BaseLayout
-  title="Unsere Labels"
-  description="Entdecken Sie unsere ausgewählten Brillenmarken bei Jablonski Optic in Bremen-Vegesack – darunter Johann von Goisern, Wood Fellas und Ray-Ban."
+  title="Unsere Labels & Marken"
+  description="Entdecken Sie unsere Brillenmarken bei Jablonski Optic in Bremen-Vegesack – darunter Johann von Goisern, Wood Fellas, Ray-Ban, Axel S., Bellinger, Julbo, Braun Classics, Carrera und viele mehr."
 >
   <section class="border-b border-line/70 bg-canvas py-14 sm:py-20">
     <div class="container-page max-w-3xl">
       <p class="eyebrow">Ausgewählte Labels</p>
-      <h1 class="mt-3 font-display text-[2.5rem] leading-[1.1] font-medium text-navy-deep sm:text-[3.2rem]">
+      <h1 class="mt-3 font-display text-[2.25rem] leading-[1.12] font-medium text-navy-deep sm:text-[3.2rem]">
         Brillen, die Persönlichkeit zeigen.
       </h1>
       <p class="mt-5 text-[1.12rem] leading-[1.7] text-muted">
         Wir führen bewusst keine beliebige Massenware, sondern Fassungen von Herstellern, die
-        Handwerk, Tragekomfort und Charakter verbinden. Hier zeigen wir eine kleine Auswahl unserer
-        aktuellen Lieblingslabels.
+        Handwerk, Tragekomfort und Charakter verbinden. Hier zeigen wir eine Auswahl unserer
+        aktuellen Lieblingslabels und weiteren Marken im Sortiment.
       </p>
     </div>
   </section>
 
+  {/* Section 1: 3 Spotlight Labels */}
   <section class="bg-surface py-16 sm:py-24">
     <div class="container-page space-y-12">
       {
@@ -32,14 +33,14 @@ import { site } from '../data/site';
             <div class="grid items-stretch lg:grid-cols-12">
               <div
                 class:list={[
-                  'overflow-hidden bg-navy-deep lg:col-span-6',
+                  'min-w-0 overflow-hidden bg-navy-deep lg:col-span-6',
                   index % 2 === 1 ? 'lg:order-2' : 'lg:order-1',
                 ]}
               >
                 <Image
                   src={label.image}
                   alt={label.imageAlt}
-                  class="h-full w-full object-cover min-h-[16rem] lg:min-h-[21rem]"
+                  class="h-full min-h-[16rem] w-full object-cover lg:min-h-[21rem]"
                   widths={[540, 810]}
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   loading={index === 0 ? 'eager' : 'lazy'}
@@ -48,7 +49,7 @@ import { site } from '../data/site';
 
               <div
                 class:list={[
-                  'flex flex-col justify-center p-8 sm:p-11 lg:col-span-6',
+                  'min-w-0 flex flex-col justify-center p-8 sm:p-11 lg:col-span-6',
                   index % 2 === 1 ? 'lg:order-1' : 'lg:order-2',
                 ]}
               >
@@ -76,6 +77,97 @@ import { site } from '../data/site';
           </article>
         ))
       }
+    </div>
+  </section>
+
+  {/* Section 2: 5 Additional Tagline Brands */}
+  <section class="border-t border-line/70 bg-canvas py-16 sm:py-24">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Weitere Lieblingslabels</p>
+        <h2 class="mt-3 font-display text-[2rem] leading-[1.16] font-medium text-navy-deep sm:text-[2.5rem]">
+          Farbe, Retro, Outdoor &amp; Design.
+        </h2>
+        <p class="mt-4 text-[1.04rem] leading-relaxed text-muted">
+          Von ausdrucksstark bis sportlich – diese Kollektionen ergänzen unsere Auswahl mit
+          eigenständigen Charakteren.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          taglineLabels.map((label) => (
+            <article class="surface-card flex flex-col overflow-hidden">
+              <div class="overflow-hidden bg-navy-deep">
+                <Image
+                  src={label.image}
+                  alt={label.imageAlt}
+                  class:list={[
+                    'aspect-[16/9] w-full object-cover',
+                    label.imagePosition ?? 'object-center',
+                  ]}
+                  widths={[400, 480]}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="flex flex-1 flex-col p-7">
+                <p class="text-xs font-bold tracking-[0.14em] text-coastal uppercase">
+                  {label.origin}
+                </p>
+                <h3 class="mt-2 font-display text-2xl font-medium text-navy-deep">
+                  {label.name}
+                </h3>
+                <p class="mt-2 font-display text-[1.08rem] italic text-navy">
+                  „{label.tagline}“
+                </p>
+                <p class="mt-3 flex-1 text-[0.97rem] leading-relaxed text-muted">
+                  {label.description}
+                </p>
+                <ul class="mt-5 flex flex-wrap gap-2">
+                  {label.highlights.map((tag) => (
+                    <li class="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-navy">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Section 3: 13 Additional Brands Directory */}
+  <section class="border-t border-line/70 bg-surface py-16 sm:py-20">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Sortiment im Überblick</p>
+        <h2 class="mt-3 font-display text-[2rem] leading-[1.16] font-medium text-navy-deep sm:text-[2.4rem]">
+          Weitere Marken im Sortiment.
+        </h2>
+        <p class="mt-3 text-[1.02rem] leading-relaxed text-muted">
+          Neben unseren vorgestellten Lieblingslabels führen wir weitere renommierte Hersteller.
+          Sprechen Sie uns gerne an, wenn Sie ein bestimmtes Modell suchen.
+        </p>
+      </div>
+
+      <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        {
+          additionalBrands.map((brand) => (
+            <li class="flex min-h-[3.75rem] items-center justify-center rounded-xl border border-line bg-canvas px-4 py-3 text-center font-display text-[1.1rem] font-medium text-navy-deep transition hover:border-coastal/40 hover:bg-mist">
+              {brand}
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-6 text-sm text-muted">
+        Hinweis: Die genaue Auswahl an Fassungen wechselt saisonal – einzelne Marken oder Modelle
+        bestellen wir bei Bedarf selbstverständlich gerne zur Ansicht für Sie.
+      </p>
     </div>
   </section>
 

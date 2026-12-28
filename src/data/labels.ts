@@ -2,6 +2,11 @@ import type { ImageMetadata } from 'astro';
 import johannImg from '../assets/label-johann-von-goisern.jpg';
 import woodFellasImg from '../assets/label-wood-fellas.jpg';
 import rayBanImg from '../assets/label-ray-ban.jpg';
+import axelSImg from '../assets/label-axel-s.jpg';
+import bellingerImg from '../assets/label-bellinger.jpg';
+import julboImg from '../assets/label-julbo.jpg';
+import braunClassicsImg from '../assets/label-braun-classics.jpg';
+import carreraImg from '../assets/label-carrera.jpg';
 
 export interface EyewearLabel {
   id: string;
@@ -12,11 +17,12 @@ export interface EyewearLabel {
   highlights: string[];
   image: ImageMetadata;
   imageAlt: string;
+  imagePosition?: string;
 }
 
 /**
+ * Die drei großen Spotlight-Labels (auch als Vorschau auf der Startseite).
  * Hier lassen sich jederzeit weitere Brillenmarken ergänzen.
- * Einfach einen neuen Eintrag im Array anlegen und das passende Foto in `src/assets/` speichern.
  */
 export const eyewearLabels: EyewearLabel[] = [
   {
@@ -52,4 +58,89 @@ export const eyewearLabels: EyewearLabel[] = [
     image: rayBanImg,
     imageAlt: 'Ray-Ban Korrektions- und Sonnenbrillen getragen in stimmungsvollem Licht',
   },
+];
+
+/**
+ * Weitere ausgewählte Lieblingslabels mit eigenen Slogans und Bildmotiven.
+ */
+export const taglineLabels: EyewearLabel[] = [
+  {
+    id: 'axel-s',
+    name: 'Axel S.',
+    origin: 'Deutschland',
+    tagline: 'Bringt Farbe in dein Leben!',
+    description:
+      'Lebendige Farbkombinationen, feine Details und hoher Tragekomfort für alle, die sich mit ihrer Brille bewusst und fröhlich zeigen möchten.',
+    highlights: ['Frische Farben', 'Hoher Komfort'],
+    image: axelSImg,
+    imageAlt: 'Lächelnde Frau mit farbenfroher Brillenfassung von Axel S.',
+    imagePosition: 'object-top',
+  },
+  {
+    id: 'bellinger',
+    name: 'Bellinger',
+    origin: 'Dänemark',
+    tagline: 'Design that makes you feel!',
+    description:
+      'Skandinavisches Brillenhandwerk mit mutigen Linien, überraschenden Farbübergängen und einer markanten Formensprache.',
+    highlights: ['Skandinavisches Design', 'Markante Formen'],
+    image: bellingerImg,
+    imageAlt: 'Frau mit ausdrucksstarker Brille von Bellinger vor warmem Orange-Rot',
+    imagePosition: 'object-top',
+  },
+  {
+    id: 'julbo',
+    name: 'Julbo',
+    origin: 'Frankreich',
+    tagline: 'Jenseits aller Grenzen.',
+    description:
+      'Spezialisiert auf Outdoor- und Sportbrillen mit verlässlichem Sonnenschutz, sicherem Sitz und kontraststarkem Sehen – auch in Ihrer Sehstärke.',
+    highlights: ['Outdoor & Sport', 'Starker Sonnenschutz'],
+    image: julboImg,
+    imageAlt: 'Bergsportler mit verspiegelter Sportsonnenbrille von Julbo',
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'braun-classics',
+    name: 'Braun Classics',
+    origin: 'Deutschland',
+    tagline: 'Mehr Retro geht nicht!',
+    description:
+      'Zeitlose Vintage-Formen mit fein abgestimmten Acetat- und Metallfassungen – inspiriert von klassischen Brillenikonen aus München.',
+    highlights: ['Zeitloser Retro-Look', 'Feine Verarbeitung'],
+    image: braunClassicsImg,
+    imageAlt: 'Runde Braun-Classics-Brille auf einem geprägten schwarzen Etui',
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'carrera',
+    name: 'Carrera',
+    origin: 'Italien',
+    tagline: 'Schnell und sportlich.',
+    description:
+      'Dynamische Silhouetten und kontrastreiche Akzente für einen aktiven Alltag – leicht, robust und unverkennbar im Auftritt.',
+    highlights: ['Sportliche Linie', 'Robuste Qualität'],
+    image: carreraImg,
+    imageAlt: 'Schwarze Carrera-Brille mit roten Bügelakzenten auf einem dunklen Etui',
+    imagePosition: 'object-center',
+  },
+];
+
+/**
+ * Weitere Marken, die wir regelmäßig oder saisonal in unserem Sortiment führen.
+ */
+export const additionalBrands: string[] = [
+  'Silhouette',
+  'Oakley',
+  'Marc Cain',
+  'Goldfinch',
+  'Tommy Hilfiger',
+  'Neubau',
+  'Titanflex',
+  'JOOP!',
+  'SEA2SEE',
+  'Na und?',
+  'Black Forest',
+  'JOS.',
+  'Switch-it',
 ];
