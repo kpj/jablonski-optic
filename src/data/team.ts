@@ -31,9 +31,9 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'peter',
     name: 'Peter Jablonski',
-    role: 'Augenoptikermeister & Inhaber',
+    role: 'Augenoptikermeister',
     portrait: peterPortrait,
-    portraitAlt: 'Porträt von Peter Jablonski, Augenoptikermeister und Inhaber',
+    portraitAlt: 'Porträt von Peter Jablonski, Augenoptikermeister',
     signature: peterSignature,
     signatureAlt: 'Unterschrift von Peter Jablonski',
     bio: 'Als staatlich geprüfter Augenoptiker und Augenoptikermeister verbindet Peter Jablonski handwerkliche Präzision mit moderner Messtechnik. Von der entspannten PolaSkop-3D Augenglasbestimmung bis zur feinen Anpassung im Geschäft – oder direkt bei Ihnen zu Hause.',
